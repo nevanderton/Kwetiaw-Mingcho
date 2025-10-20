@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesanan | Admin Mingcho 🍜</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#f97316",
+              dark: "#0f172a",
+              dark2: "#1e293b",
+              light: "#f1f5f9",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-dark text-light min-h-screen flex">
+    <!-- Sidebar -->
+    <aside
+      class="w-64 bg-dark2 text-light flex flex-col border-r border-gray-700 shadow-lg"
+    >
+      <div class="p-6 text-center border-b border-gray-700">
+        <h1 class="text-2xl font-bold text-mingcho tracking-wide">
+          Admin Mingcho 🍜
+        </h1>
+      </div>
+
+      <nav class="flex-1 mt-6">
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/admin/main.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🏠 Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/master-menu.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🍽️ Kelola Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/orders-admin.html"
+              class="block px-6 py-3 bg-mingcho text-dark font-semibold rounded-r-full"
+              >🧾 Pesanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/report.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >📊 Laporan</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t border-gray-700">
+        <a
+          href="/admin/login.html"
+          class="block text-center bg-gray-700 text-white font-semibold rounded-lg py-2 hover:bg-mingcho hover:text-dark transition"
+          >🚪 Logout</a
+        >
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+      <header class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-mingcho">🧾 Daftar Pesanan</h2>
+        <p class="text-gray-400 text-sm" id="today"></p>
+      </header>
+
+      <!-- Filter dan Search -->
+      <section class="flex flex-wrap justify-between items-center mb-6 gap-4">
+        <div class="flex gap-3 items-center">
+          <label for="filterStatus" class="text-gray-300">Filter Status:</label>
+          <select
+            id="filterStatus"
+            class="bg-dark2 border border-gray-700 text-gray-200 p-2 rounded-lg focus:ring-2 focus:ring-mingcho"
+          >
+            <option value="all">Semua</option>
+            <option value="baru">Baru</option>
+            <option value="proses">Diproses</option>
+            <option value="selesai">Selesai</option>
+          </select>
+        </div>
+
+        <input
+          type="text"
+          id="searchOrder"
+          placeholder="Cari nama pelanggan..."
+          class="bg-dark2 border border-gray-700 text-gray-200 p-2 rounded-lg w-64 focus:ring-2 focus:ring-mingcho"
+        />
+      </section>
+
+      <!-- Tabel Pesanan -->
+      <section class="bg-dark2 p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold mb-4">Pesanan Hari Ini</h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="text-gray-300 border-b border-gray-600">
+              <th class="py-3 px-4">#</th>
+              <th class="py-3 px-4">Nama Pelanggan</th>
+              <th class="py-3 px-4">Menu</th>
+              <th class="py-3 px-4">Jumlah</th>
+              <th class="py-3 px-4">Total</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orderTable" class="text-gray-200"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      // Tampilkan tanggal hari ini
+      const today = new Date();
+      document.getElementById("today").textContent = today.toLocaleDateString(
+        "id-ID",
+        { weekday: "long", year: "numeric", month: "long", day: "numeric" }
+      );
+
+      const orderTable = document.getElementById("orderTable");
+      const filterStatus = document.getElementById("filterStatus");
+      const searchOrder = document.getElementById("searchOrder");
+
+      // Ambil semua pesanan dari backend
+      async function fetchOrders() {
+        const res = await fetch("/api/pesanan");
+        const data = await res.json();
+        renderOrders(data);
+      }
+
+      // Render data ke tabel
+      function renderOrders(data) {
+        orderTable.innerHTML = "";
+
+        if (data.length === 0) {
+          orderTable.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center py-4 text-gray-400">
+                Belum ada pesanan hari ini.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        data.forEach((order, i) => {
+          const row = document.createElement("tr");
+          row.className =
+            "border-b border-gray-700 hover:bg-gray-800 transition";
+
+          let badgeColor =
+            order.status.toLowerCase() === "baru"
+              ? "bg-yellow-500 text-dark"
+              : order.status.toLowerCase() === "proses"
+              ? "bg-blue-500 text-white"
+              : "bg-green-500 text-white";
+
+          row.innerHTML = `
+            <td class="py-3 px-4">${i + 1}</td>
+            <td class="py-3 px-4">${order.nama_pelanggan}</td>
+            <td class="py-3 px-4">${order.nama_menu}</td>
+            <td class="py-3 px-4 text-center">${order.jumlah}</td>
+            <td class="py-3 px-4">Rp ${Number(order.total).toLocaleString("id-ID")}</td>
+            <td class="py-3 px-4">
+              <span class="${badgeColor} px-3 py-1 rounded-full text-xs font-semibold">
+                ${order.status}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-center space-x-2">
+              ${
+                order.status.toLowerCase() === "baru"
+                  ? `<button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="updateStatus(${order.id}, 'Proses')">Proses</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded" onclick="updateStatus(${order.id}, 'Selesai')">Selesai</button>`
+                  : order.status.toLowerCase() === "proses"
+                  ? `<button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded" onclick="updateStatus(${order.id}, 'Selesai')">Selesai</button>
+                     <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" onclick="deleteOrder(${order.id})">Batalkan</button>`
+                  : `<button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" onclick="deleteOrder(${order.id})">Hapus</button>`
+              }
+            </td>
+          `;
+          orderTable.appendChild(row);
+        });
+      }
+
+      // Update status pesanan
+      async function updateStatus(id, status) {
+        await fetch(`/api/pesanan/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+        fetchOrders();
+      }
+
+      // Hapus pesanan
+      async function deleteOrder(id) {
+        if (confirm("Yakin ingin menghapus pesanan ini?")) {
+          await fetch(`/api/pesanan/${id}`, { method: "DELETE" });
+          fetchOrders();
+        }
+      }
+
+      // Filter berdasarkan status
+      filterStatus.addEventListener("change", async () => {
+        const res = await fetch("/api/pesanan");
+        const data = await res.json();
+        const filtered =
+          filterStatus.value === "all"
+            ? data
+            : data.filter(
+                (o) =>
+                  o.status.toLowerCase() === filterStatus.value.toLowerCase()
+              );
+        renderOrders(filtered);
+      });
+
+      // Pencarian nama pelanggan
+      searchOrder.addEventListener("input", async (e) => {
+        const res = await fetch("/api/pesanan");
+        const data = await res.json();
+        const filtered = data.filter((o) =>
+          o.nama_pelanggan
+            .toLowerCase()
+            .includes(e.target.value.toLowerCase())
+        );
+        renderOrders(filtered);
+      });
+
+      // Jalankan pertama kali
+      fetchOrders();
+    </script>
+  </body>
+</html>

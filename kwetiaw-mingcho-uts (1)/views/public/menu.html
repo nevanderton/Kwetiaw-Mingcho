@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#F97316",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🔹 Navbar -->
+    <nav class="bg-mingcho text-white shadow-md">
+      <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+        <h1 class="text-2xl font-bold tracking-wide">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <ul class="flex space-x-6 text-sm font-semibold">
+          <li><a href="/" class="hover:text-yellow-200">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-yellow-200">Menu</a></li>
+          <li><a href="/order.html" class="hover:text-yellow-200">Pesan</a></li>
+          <li><a href="/about.html" class="hover:text-yellow-200">About</a></li>
+          <li><a href="/contact.html" class="hover:text-yellow-200">Kontak</a></li>
+          <li><a href="/admin/login.html" class="hover:text-yellow-200">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Header -->
+    <header class="text-center py-12 bg-gradient-to-b from-orange-50 to-white">
+      <h2 class="text-4xl font-extrabold text-mingcho mb-3">
+        Menu Kwetiaw Jambi Mingcho
+      </h2>
+      <p class="text-gray-600">
+        Pilih menu favoritmu dan nikmati kelezatannya!
+      </p>
+    </header>
+
+    <!-- 🔹 Daftar Menu (dinamis) -->
+    <main
+      id="menu-container"
+      class="max-w-6xl mx-auto py-10 px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"
+    >
+      <!-- Menu items akan dimasukkan lewat JS -->
+    </main>
+
+    <!-- 🔹 Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-10">
+      <p class="text-sm">
+        &copy; 2025 Kwetiaw Jambi Mingcho | Semua Hak Dilindungi
+      </p>
+    </footer>
+
+    <!-- 📌 Bagian JS: Fetch menu dari backend -->
+    <script>
+      async function loadMenu() {
+        const container = document.getElementById("menu-container");
+
+        try {
+          // URL disesuaikan dengan backend
+          const res = await fetch("/menu/list");
+          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+          const data = await res.json();
+
+          if (!data || data.length === 0) {
+            container.innerHTML = `
+              <div class="col-span-3 text-center text-gray-500">
+                Menu belum tersedia 🍜
+              </div>`;
+            return;
+          }
+
+          // Render setiap menu
+container.innerHTML = data
+  .map(
+    (item, i) => `
+      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
+        <img
+          src="img/${[
+            'banner.jpeg',
+            'bihun-goreng.jpeg',
+            'cah-mie.jpeg',
+            'kwetiau-goreng-seafood.jpeg',
+            'kwetiau-siram-sapi.jpeg',
+            'mie-goreng.jpeg',
+            'full-menu.jpeg',
+          ][i % 7]}"
+          alt="${item.name}"
+          class="w-full h-48 object-cover"
+        />
+        <div class="p-4 text-center">
+          <h3 class="font-bold text-lg text-gray-800 mb-2">${item.name}</h3>
+          <p class="text-sm text-gray-500 mb-4">${item.description || ""}</p>
+          <p class="text-mingcho font-semibold mb-3">
+            Rp ${Number(item.price).toLocaleString("id-ID")}
+          </p>
+          <a
+            href="/order.html"
+            class="bg-mingcho hover:bg-orange-600 text-white px-5 py-2 rounded-lg text-sm font-semibold"
+          >
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    `
+  )
+  .join("");
+
+        } catch (err) {
+          console.error("Gagal ambil menu:", err);
+          container.innerHTML = `
+            <div class="col-span-3 text-center text-red-500">
+              Gagal memuat menu. Coba refresh halaman.
+            </div>`;
+        }
+      }
+
+      // Jalankan saat halaman load
+      loadMenu();
+    </script>
+  </body>
+</html>

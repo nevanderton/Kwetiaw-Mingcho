@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Penjualan | Admin Mingcho 🍜</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#f97316",
+              dark: "#0f172a",
+              dark2: "#1e293b",
+              light: "#f1f5f9",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body class="bg-dark text-light min-h-screen flex">
+    <!-- Sidebar -->
+    <aside
+      class="w-64 bg-dark2 text-light flex flex-col border-r border-gray-700 shadow-lg"
+    >
+      <div class="p-6 text-center border-b border-gray-700">
+        <h1 class="text-2xl font-bold text-mingcho tracking-wide">
+          Admin Mingcho 🍜
+        </h1>
+      </div>
+
+      <nav class="flex-1 mt-6">
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/admin/main.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🏠 Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/master-menu.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🍽️ Kelola Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/orders-admin.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🧾 Pesanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/report.html"
+              class="block px-6 py-3 bg-mingcho text-dark font-semibold rounded-r-full"
+              >📊 Laporan</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t border-gray-700">
+        <a
+          href="/admin/login.html"
+          class="block text-center bg-gray-700 text-white font-semibold rounded-lg py-2 hover:bg-mingcho hover:text-dark transition"
+          >🚪 Logout</a
+        >
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+      <header class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-mingcho">📊 Laporan Penjualan</h2>
+        <p class="text-gray-400 text-sm" id="today"></p>
+      </header>
+
+      <!-- Ringkasan Penjualan -->
+      <section
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10"
+      >
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-orange-500"
+        >
+          <h3 class="text-gray-400 text-sm">Total Pesanan</h3>
+          <p class="text-2xl font-bold text-white mt-2">156</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-green-500"
+        >
+          <h3 class="text-gray-400 text-sm">Pesanan Selesai</h3>
+          <p class="text-2xl font-bold text-white mt-2">142</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-yellow-500"
+        >
+          <h3 class="text-gray-400 text-sm">Pesanan Diproses</h3>
+          <p class="text-2xl font-bold text-white mt-2">14</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-blue-500"
+        >
+          <h3 class="text-gray-400 text-sm">Total Pendapatan</h3>
+          <p class="text-2xl font-bold text-white mt-2">Rp 15.230.000</p>
+        </div>
+      </section>
+
+      <!-- Grafik Penjualan -->
+      <section class="bg-dark2 p-6 rounded-xl shadow-md mb-10">
+        <h3 class="text-lg font-semibold mb-4 text-white">
+          Grafik Penjualan Mingguan
+        </h3>
+        <canvas id="salesChart" class="w-full h-64"></canvas>
+      </section>
+
+      <!-- Tabel Ringkasan Menu Terlaris -->
+      <section class="bg-dark2 p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold mb-4 text-white">Menu Terlaris</h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="text-gray-300 border-b border-gray-600">
+              <th class="py-3 px-4">#</th>
+              <th class="py-3 px-4">Nama Menu</th>
+              <th class="py-3 px-4">Jumlah Terjual</th>
+              <th class="py-3 px-4">Pendapatan</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-200">
+            <tr class="border-b border-gray-700 hover:bg-gray-800">
+              <td class="py-3 px-4">1</td>
+              <td class="py-3 px-4">Kwetiaw Goreng Spesial</td>
+              <td class="py-3 px-4">58</td>
+              <td class="py-3 px-4">Rp 1.450.000</td>
+            </tr>
+            <tr class="border-b border-gray-700 hover:bg-gray-800">
+              <td class="py-3 px-4">2</td>
+              <td class="py-3 px-4">Kwetiaw Siram Ayam</td>
+              <td class="py-3 px-4">41</td>
+              <td class="py-3 px-4">Rp 940.000</td>
+            </tr>
+            <tr class="border-b border-gray-700 hover:bg-gray-800">
+              <td class="py-3 px-4">3</td>
+              <td class="py-3 px-4">Kwetiaw Sapi Lada Hitam</td>
+              <td class="py-3 px-4">29</td>
+              <td class="py-3 px-4">Rp 812.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      // Tanggal hari ini
+      const today = new Date();
+      document.getElementById("today").textContent = today.toLocaleDateString(
+        "id-ID",
+        {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }
+      );
+
+      // Grafik Penjualan Mingguan (Dummy)
+      const ctx = document.getElementById("salesChart");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: [
+            "Senin",
+            "Selasa",
+            "Rabu",
+            "Kamis",
+            "Jumat",
+            "Sabtu",
+            "Minggu",
+          ],
+          datasets: [
+            {
+              label: "Pendapatan (Rp)",
+              data: [
+                2100000, 1800000, 2300000, 1950000, 2700000, 3200000, 2800000,
+              ],
+              borderColor: "#f97316",
+              backgroundColor: "rgba(249,115,22,0.2)",
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: {
+          plugins: { legend: { labels: { color: "#f1f5f9" } } },
+          scales: {
+            x: { ticks: { color: "#f1f5f9" }, grid: { color: "#334155" } },
+            y: { ticks: { color: "#f1f5f9" }, grid: { color: "#334155" } },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

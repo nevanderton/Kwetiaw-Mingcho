@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesan Sekarang | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <!-- ✅ Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { mingcho: "#F97316" },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🔹 Navbar -->
+    <nav class="bg-mingcho text-white shadow-md">
+      <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+        <h1 class="text-2xl font-bold tracking-wide">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <ul class="flex space-x-6 text-sm font-semibold">
+          <li><a href="/" class="hover:text-yellow-200">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-yellow-200">Menu</a></li>
+          <li><a href="/order.html" class="text-yellow-200">Pesan</a></li>
+          <li><a href="/about.html" class="hover:text-yellow-200">About</a></li>
+          <li><a href="/contact.html" class="hover:text-yellow-200">Kontak</a></li>
+          <li><a href="/admin/login.html" class="hover:text-yellow-200">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Form Pemesanan -->
+    <section class="max-w-3xl mx-auto mt-12 bg-white p-8 rounded-xl shadow-md">
+      <h2 class="text-3xl font-extrabold text-mingcho text-center mb-6">
+        Pesan Sekarang 🍽️
+      </h2>
+      <p class="text-center text-gray-600 mb-8">
+        Isi form di bawah untuk memesan menu favoritmu!
+      </p>
+
+      <form id="orderForm" class="space-y-5">
+        <div>
+          <label for="nama" class="block font-semibold text-gray-700 mb-2">
+            Nama Lengkap
+          </label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Masukkan nama kamu"
+            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="nohp" class="block font-semibold text-gray-700 mb-2">
+            Nomor HP
+          </label>
+          <input
+            type="tel"
+            id="nohp"
+            name="nohp"
+            placeholder="Contoh: 08123456789"
+            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="menu" class="block font-semibold text-gray-700 mb-2">
+            Pilih Menu
+          </label>
+          <select
+            id="menu"
+            name="id_menu"
+            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+            required
+          >
+            <option value="">-- Memuat menu... --</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="jumlah" class="block font-semibold text-gray-700 mb-2">
+            Jumlah
+          </label>
+          <input
+            type="number"
+            id="jumlah"
+            name="jumlah"
+            min="1"
+            placeholder="Masukkan jumlah pesanan"
+            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="catatan" class="block font-semibold text-gray-700 mb-2">
+            Catatan Tambahan
+          </label>
+          <textarea
+            id="catatan"
+            name="catatan"
+            rows="3"
+            placeholder="Misal: tidak pedas, tanpa udang, dll"
+            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+          ></textarea>
+        </div>
+
+        <div class="text-center">
+          <button
+            type="submit"
+            class="bg-mingcho hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition"
+          >
+            Kirim Pesanan
+          </button>
+        </div>
+      </form>
+
+      <div id="statusMessage" class="mt-6 text-center font-semibold text-gray-700"></div>
+    </section>
+
+    <!-- 🔹 Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+      <p class="text-sm">
+        &copy; 2025 Kwetiaw Jambi Mingcho | Semua Hak Dilindungi
+      </p>
+    </footer>
+
+    <!-- ✅ Script -->
+    <script>
+      const form = document.getElementById("orderForm");
+      const menuSelect = document.getElementById("menu");
+      const statusMessage = document.getElementById("statusMessage");
+
+      // === Ambil daftar menu dari backend ===
+      async function loadMenu() {
+        try {
+          const res = await fetch("/api/menu");
+          const menus = await res.json();
+
+          menuSelect.innerHTML =
+            '<option value="">-- Pilih Menu --</option>' +
+            menus
+              .map(
+                (m) =>
+                  `<option value="${m.id}" data-harga="${m.harga}">
+                    ${m.nama} - Rp ${m.harga.toLocaleString()}
+                  </option>`
+              )
+              .join("");
+        } catch (err) {
+          console.error("❌ Gagal load menu:", err);
+          menuSelect.innerHTML =
+            '<option value="">Gagal memuat menu ❌</option>';
+        }
+      }
+
+      // === Kirim pesanan ke backend ===
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nama = form.nama.value.trim();
+        const nohp = form.nohp.value.trim();
+        const id_menu = form.menu.value;
+        const jumlah = form.jumlah.value;
+        const catatan = form.catatan.value.trim();
+
+        if (!nama || !nohp || !id_menu || !jumlah) {
+          statusMessage.textContent = "⚠️ Harap isi semua field yang wajib!";
+          statusMessage.className =
+            "mt-6 text-center text-yellow-600 font-semibold";
+          return;
+        }
+
+        // ambil harga dari data menu yg dipilih
+        const harga = parseInt(
+          form.menu.options[form.menu.selectedIndex].getAttribute("data-harga")
+        );
+        const total = harga * jumlah;
+
+        const data = {
+          nama_pelanggan: nama,
+          no_hp: nohp,
+          id_menu,
+          jumlah,
+          total,
+          catatan,
+          status: "Baru", // ✅ tambahkan agar cocok dengan backend & DB
+        };
+
+        try {
+          const res = await fetch("/api/pesanan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+          console.log("📤 Response:", result);
+
+          if (res.ok) {
+            statusMessage.textContent =
+              "✅ Pesanan berhasil dikirim! Kami akan segera memprosesnya.";
+            statusMessage.className =
+              "mt-6 text-center text-green-600 font-semibold";
+            form.reset();
+          } else {
+            throw new Error(result.error || "Gagal kirim pesanan");
+          }
+        } catch (err) {
+          console.error("❌ Error kirim pesanan:", err);
+          statusMessage.textContent =
+            "❌ Gagal mengirim pesanan ke server. Silakan coba lagi.";
+          statusMessage.className =
+            "mt-6 text-center text-red-600 font-semibold";
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", loadMenu);
+    </script>
+  </body>
+</html>

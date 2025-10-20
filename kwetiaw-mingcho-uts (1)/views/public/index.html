@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kwetiaw Jambi Mingcho 🍜</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- (Opsional) Custom warna merek -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#F97316", // warna khas oranye
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🔹 Navbar -->
+    <nav class="bg-mingcho text-white shadow-md">
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4"
+      >
+        <h1 class="text-2xl font-bold tracking-wide">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <ul class="flex space-x-6 text-sm font-semibold">
+          <li><a href="/" class="hover:text-yellow-200">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-yellow-200">Menu</a></li>
+          <li><a href="/order.html" class="hover:text-yellow-200">Pesan</a></li>
+          <li>
+            <a href="/about.html" class="hover:text-yellow-200">About</a>
+          </li>
+          <li>
+            <a href="/contact.html" class="hover:text-yellow-200">Kontak</a>
+          </li>
+          <li>
+            <a href="/admin/login.html" class="hover:text-yellow-200">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Hero Section -->
+    <section class="text-center py-16 bg-gradient-to-b from-orange-50 to-white">
+      <h2 class="text-4xl font-extrabold text-mingcho mb-4">
+        Rasakan Cita Rasa Asli Jambi!
+      </h2>
+      <p class="text-gray-600 mb-8">
+        Kwetiaw Mingcho dibuat dengan resep turun-temurun dan bahan pilihan
+        terbaik.
+      </p>
+      <a
+        href="/menu.html"
+        class="bg-mingcho text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-600 transition"
+      >
+        Lihat Menu
+      </a>
+    </section>
+
+    <!-- 🔹 Menu Preview -->
+    <section class="max-w-5xl mx-auto py-10 px-6">
+      <h3 class="text-2xl font-bold mb-6 text-center text-gray-700">
+        Menu Unggulan Kami 🍽️
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          class="bg-white shadow-md rounded-xl hover:scale-105 transition"
+        >
+  <img
+    src="img/kwetiau-goreng-seafood.jpeg"
+  class="w-full h-48 object-contain bg-white rounded-lg"
+    alt="Kwetiaw Goreng"
+  />
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-2">Kwetiaw Goreng Seafood</h4>
+            <p class="text-gray-500 text-sm">
+              Dengan udang, ayam, dan saus khas Jambi.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white shadow-md rounded-xl hover:scale-105 transition"
+        >
+  <img
+    src="img/kwetiau-siram-seafood.jpeg"
+  class="w-full h-48 object-contain bg-white rounded-lg"
+    alt="Kwetiaw Goreng"
+  />
+          <div class="p-4">
+            <h4 class="font-semibold text-lg mb-2">Kwetiaw Siram Seafood</h4>
+            <p class="text-gray-500 text-sm">
+              Kuah gurih kental dengan potongan seafood segar.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white shadow-md rounded-xl hover:scale-105 transition"
+        >
+      <img
+        src="img/bihun-goreng.jpeg"
+  class="w-full h-48 object-contain bg-white rounded-lg"
+        alt="Bihun Goreng"
+      />
+      <div class="p-4">
+        <h4 class="font-semibold text-lg mb-2">Bihun Goreng</h4>
+        <p class="text-gray-500 text-sm">
+          Tekstur bihun lembut dengan rasa gurih dan sedikit manis.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- 🔹 Tentang Kami -->
+    <section class="bg-orange-50 py-12 mt-10 text-center">
+      <h3 class="text-2xl font-bold text-gray-700 mb-4">
+        Kenapa Pilih Kwetiaw Mingcho?
+      </h3>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        Karena kami menjaga cita rasa otentik Jambi dengan bahan berkualitas
+        tinggi dan pelayanan ramah. Sejak 1995, kami telah melayani ribuan
+        pelanggan dengan sepiring kebahagiaan. ❤️
+      </p>
+    </section>
+
+    <!-- 🔹 Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-10">
+      <p class="text-sm">
+        &copy; 2025 Kwetiaw Jambi Mingcho | Semua Hak Dilindungi
+      </p>
+    </footer>
+  </body>
+</html>

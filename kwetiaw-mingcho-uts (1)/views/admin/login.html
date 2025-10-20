@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <!-- ✅ Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#F97316",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="bg-gradient-to-br from-orange-50 to-white min-h-screen flex items-center justify-center"
+  >
+    <!-- 🔹 Card Login -->
+    <div
+      class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8 border-t-4 border-mingcho"
+    >
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-mingcho mb-2">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <p class="text-gray-600 text-sm">
+          Login sebagai <span class="font-semibold">Administrator</span>
+        </p>
+      </div>
+
+      <!-- 📌 Form Login -->
+      <form id="loginForm" class="space-y-6">
+        <div>
+          <label for="username" class="block text-gray-700 font-semibold mb-2"
+            >Username</label
+          >
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-mingcho focus:outline-none"
+            placeholder="Masukkan username admin"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-gray-700 font-semibold mb-2"
+            >Password</label
+          >
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-mingcho focus:outline-none"
+            placeholder="Masukkan password"
+          />
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 text-gray-600">
+            <input type="checkbox" class="accent-mingcho" />
+            Ingat saya
+          </label>
+          <a href="#" class="text-mingcho hover:underline">Lupa password?</a>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-mingcho hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition duration-300"
+        >
+          Masuk
+        </button>
+      </form>
+
+      <!-- Link kembali -->
+      <div class="mt-6 text-center">
+        <a href="/" class="text-gray-600 hover:text-mingcho text-sm transition">
+          ← Kembali ke Halaman Utama
+        </a>
+      </div>
+    </div>
+
+    <!-- 🔹 Background dekorasi -->
+    <div
+      class="absolute top-10 left-10 w-32 h-32 bg-mingcho/10 rounded-full blur-2xl"
+    ></div>
+    <div
+      class="absolute bottom-10 right-10 w-40 h-40 bg-orange-300/20 rounded-full blur-3xl"
+    ></div>
+
+    <!-- 📌 Script login ke /auth/login -->
+    <script>
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+
+        try {
+          // ✅ Endpoint sesuai backend
+          const res = await fetch("/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          if (res.ok) {
+            // Login berhasil
+            window.location.href = "/admin/main.html";
+          } else {
+            const result = await res.json();
+            alert(result.message || "Username atau password salah");
+          }
+        } catch (err) {
+          console.error("Login error:", err);
+          alert("Terjadi kesalahan saat login. Coba lagi.");
+        }
+      });
+    </script>
+  </body>
+</html>

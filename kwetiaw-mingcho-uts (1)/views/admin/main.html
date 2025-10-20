@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#f97316", // oranye khas Mingcho
+              dark: "#0f172a", // biru keabu-abuan gelap
+              dark2: "#1e293b", // lapisan kedua
+              light: "#f1f5f9",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-dark text-light min-h-screen flex">
+    <!-- Sidebar -->
+    <aside
+      class="w-64 bg-dark2 text-light flex flex-col border-r border-gray-700 shadow-lg"
+    >
+      <div class="p-6 text-center border-b border-gray-700">
+        <h1 class="text-2xl font-bold text-mingcho tracking-wide">
+          Admin Mingcho 🍜
+        </h1>
+      </div>
+
+      <nav class="flex-1 mt-6">
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/admin/main.html"
+              class="block px-6 py-3 bg-mingcho text-dark font-semibold rounded-r-full"
+              >🏠 Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/master-menu.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🍽️ Kelola Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/orders-admin.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🧾 Pesanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/report.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >📊 Laporan</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t border-gray-700">
+        <a
+          href="/admin/login.html"
+          class="block text-center bg-gray-700 text-white font-semibold rounded-lg py-2 hover:bg-mingcho hover:text-dark transition"
+          >🚪 Logout</a
+        >
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+      <header class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-mingcho">
+          Selamat Datang, Admin Mingcho 👋
+        </h2>
+        <p class="text-gray-400 text-sm"><span id="today"></span></p>
+      </header>
+
+      <!-- Statistik Box -->
+      <section
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10"
+      >
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-orange-500"
+        >
+          <h3 class="text-gray-400 text-sm">Total Menu</h3>
+          <p class="text-2xl font-bold text-white mt-2">12</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-green-500"
+        >
+          <h3 class="text-gray-400 text-sm">Pesanan Hari Ini</h3>
+          <p class="text-2xl font-bold text-white mt-2">24</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-blue-500"
+        >
+          <h3 class="text-gray-400 text-sm">Pendapatan</h3>
+          <p class="text-2xl font-bold text-white mt-2">Rp 1.250.000</p>
+        </div>
+
+        <div
+          class="bg-dark2 p-6 rounded-xl shadow-md border-l-4 border-red-500"
+        >
+          <h3 class="text-gray-400 text-sm">Admin Aktif</h3>
+          <p class="text-2xl font-bold text-white mt-2">2</p>
+        </div>
+      </section>
+
+      <!-- Aktivitas Terbaru -->
+      <section class="bg-dark2 rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Aktivitas Terbaru</h3>
+        <ul class="divide-y divide-gray-700 text-sm">
+          <li class="py-3 flex justify-between">
+            <span>🧾 Pesanan baru dari <b>Andi</b></span>
+            <span class="text-gray-500">2 menit lalu</span>
+          </li>
+          <li class="py-3 flex justify-between">
+            <span>🍜 Menu <b>Kwetiaw Goreng Spesial</b> diperbarui</span>
+            <span class="text-gray-500">10 menit lalu</span>
+          </li>
+          <li class="py-3 flex justify-between">
+            <span>💰 Pembayaran sukses dari <b>Sinta</b></span>
+            <span class="text-gray-500">30 menit lalu</span>
+          </li>
+          <li class="py-3 flex justify-between">
+            <span>🧍‍♂️ Admin baru ditambahkan</span>
+            <span class="text-gray-500">1 jam lalu</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      // Menampilkan tanggal hari ini
+      const today = new Date();
+      document.getElementById("today").textContent = today.toLocaleDateString(
+        "id-ID",
+        {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }
+      );
+    </script>
+  </body>
+</html>

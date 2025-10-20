@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak Kami | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <!-- ✅ Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#F97316",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🔹 Navbar -->
+    <nav class="bg-mingcho text-white shadow-md">
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4"
+      >
+        <h1 class="text-2xl font-bold tracking-wide">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <ul class="flex space-x-6 text-sm font-semibold">
+          <li><a href="/" class="hover:text-yellow-200">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-yellow-200">Menu</a></li>
+          <li><a href="/order.html" class="hover:text-yellow-200">Pesan</a></li>
+          <li>
+            <a href="/about.html" class="hover:text-yellow-200">Tentang</a>
+          </li>
+          <li><a href="/contact.html" class="text-yellow-200">Kontak</a></li>
+          <li>
+            <a href="/admin/login.html" class="hover:text-yellow-200">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Hero -->
+    <section class="text-center py-12 bg-gradient-to-b from-orange-50 to-white">
+      <h2 class="text-4xl font-extrabold text-mingcho mb-3">Hubungi Kami 📞</h2>
+      <p class="text-gray-600">
+        Ada pertanyaan, saran, atau ingin memesan secara langsung? Kami siap
+        melayani kamu dengan sepenuh hati!
+      </p>
+    </section>
+
+    <!-- 🔹 Konten Utama -->
+    <section class="max-w-6xl mx-auto py-12 px-6 grid md:grid-cols-2 gap-10">
+      <!-- Informasi Kontak -->
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-4">Informasi Kontak</h3>
+        <p class="text-gray-600 mb-4">
+          Kunjungi atau hubungi kami melalui informasi di bawah ini.
+        </p>
+
+        <ul class="space-y-4 text-gray-700">
+          <li class="flex items-center gap-3">
+            <span class="text-mingcho text-xl">📍</span>
+            <span>Jl. Sultan Thaha No. 88, Jambi, Indonesia</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-mingcho text-xl">📞</span>
+            <span>+62 812-3456-7890</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-mingcho text-xl">⏰</span>
+            <span>Setiap Hari: 10.00 - 22.00 WIB</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-mingcho text-xl">📧</span>
+            <span>mingcho.kweti@gmail.com</span>
+          </li>
+        </ul>
+
+        <div class="mt-8">
+          <h4 class="font-semibold text-gray-700 mb-2">Ikuti Kami</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-mingcho text-2xl hover:text-orange-600"
+              >📘</a
+            >
+            <a href="#" class="text-mingcho text-2xl hover:text-orange-600"
+              >📸</a
+            >
+            <a href="#" class="text-mingcho text-2xl hover:text-orange-600"
+              >🐦</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Kontak -->
+      <div class="bg-white rounded-xl shadow-md p-8">
+        <h3 class="text-xl font-bold text-gray-700 mb-4">Kirim Pesan</h3>
+        <form action="#" method="POST" class="space-y-5">
+          <div>
+            <label for="nama" class="block font-semibold text-gray-700 mb-2"
+              >Nama Lengkap</label
+            >
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama kamu"
+              class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block font-semibold text-gray-700 mb-2"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Masukkan email kamu"
+              class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="pesan" class="block font-semibold text-gray-700 mb-2"
+              >Pesan</label
+            >
+            <textarea
+              id="pesan"
+              name="pesan"
+              rows="4"
+              placeholder="Tulis pesanmu di sini..."
+              class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-mingcho"
+              required
+            ></textarea>
+          </div>
+
+          <div class="text-center">
+            <button
+              type="submit"
+              class="bg-mingcho hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition"
+            >
+              Kirim Pesan
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 🔹 Map -->
+    <section class="w-full h-72 mt-10">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.000000000001!2d103.617!3d-1.610!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sJambi!5e0!3m2!1sid!2sid!4v0000000000000"
+        width="100%"
+        height="100%"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </section>
+
+    <!-- 🔹 Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+      <p class="text-sm">
+        &copy; 2025 Kwetiaw Jambi Mingcho | Semua Hak Dilindungi
+      </p>
+    </footer>
+  </body>
+</html>

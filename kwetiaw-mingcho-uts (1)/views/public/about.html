@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami | Kwetiaw Jambi Mingcho 🍜</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#F97316",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🔹 Navbar -->
+    <nav class="bg-mingcho text-white shadow-md">
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4"
+      >
+        <h1 class="text-2xl font-bold tracking-wide">
+          Kwetiaw Jambi Mingcho 🍜
+        </h1>
+        <ul class="flex space-x-6 text-sm font-semibold">
+          <li><a href="/" class="hover:text-yellow-200">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-yellow-200">Menu</a></li>
+          <li><a href="/order.html" class="hover:text-yellow-200">Pesan</a></li>
+          <li><a href="/about.html" class="text-yellow-200">About</a></li>
+          <li>
+            <a href="/contact.html" class="hover:text-yellow-200">Kontak</a>
+          </li>
+          <li>
+            <a href="/admin/login.html" class="hover:text-yellow-200">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Hero Section -->
+    <section class="relative bg-gradient-to-r from-orange-50 to-white py-16">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-4xl font-extrabold text-mingcho mb-4">
+          Tentang Kwetiaw Jambi Mingcho
+        </h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Menghadirkan cita rasa autentik khas Jambi sejak 1995. Kami percaya
+          bahwa sepiring kwetiaw bukan hanya makanan, tapi pengalaman yang penuh
+          kenangan.
+        </p>
+      </div>
+      <img
+        src="/img/Banner.jpeg"
+        alt="Banner Kwetiaw Mingcho"
+        class="mt-10 mx-auto rounded-xl shadow-lg w-3/4 object-cover"
+      />
+    </section>
+
+    <!-- 🔹 Sejarah -->
+    <section
+      class="max-w-5xl mx-auto py-16 px-6 grid md:grid-cols-2 gap-8 items-center"
+    >
+      <img
+        src="/img/Full Menu.jpeg"
+        alt="Sejarah Mingcho"
+        class="rounded-lg shadow-md hover:scale-105 transition-transform"
+      />
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-3">Perjalanan Kami</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Bermula dari warung kecil di pinggiran kota Jambi, Kwetiaw Mingcho
+          tumbuh menjadi ikon kuliner lokal yang dikenal karena cita rasanya
+          yang khas. Setiap piring kwetiaw dibuat dengan resep turun-temurun,
+          menggunakan bahan segar dan bumbu rahasia keluarga yang dijaga selama
+          puluhan tahun.
+        </p>
+      </div>
+    </section>
+
+    <!-- 🔹 Nilai & Keunggulan -->
+    <section class="bg-orange-50 py-16">
+      <div class="max-w-6xl mx-auto text-center">
+        <h3 class="text-3xl font-bold text-gray-700 mb-10">
+          Kenapa Harus Mingcho?
+        </h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition"
+          >
+            <div class="text-mingcho text-4xl mb-3">🍜</div>
+            <h4 class="font-semibold text-lg mb-2">Resep Asli Jambi</h4>
+            <p class="text-gray-600 text-sm">
+              Semua hidangan dibuat dengan resep otentik yang diwariskan dari
+              generasi ke generasi.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition"
+          >
+            <div class="text-mingcho text-4xl mb-3">👨‍🍳</div>
+            <h4 class="font-semibold text-lg mb-2">Koki Berpengalaman</h4>
+            <p class="text-gray-600 text-sm">
+              Dimasak langsung oleh koki profesional yang memahami keseimbangan
+              rasa dan tekstur.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition"
+          >
+            <div class="text-mingcho text-4xl mb-3">💖</div>
+            <h4 class="font-semibold text-lg mb-2">Pelayanan dengan Hati</h4>
+            <p class="text-gray-600 text-sm">
+              Kepuasan pelanggan adalah prioritas kami. Kami selalu berusaha
+              memberikan pelayanan terbaik dengan senyum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔹 Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6">
+      <p class="text-sm">
+        &copy; 2025 Kwetiaw Jambi Mingcho | Semua Hak Dilindungi
+      </p>
+    </footer>
+  </body>
+</html>

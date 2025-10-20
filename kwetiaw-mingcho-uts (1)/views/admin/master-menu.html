@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Menu | Admin Mingcho 🍜</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mingcho: "#f97316",
+              dark: "#0f172a",
+              dark2: "#1e293b",
+              light: "#f1f5f9",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-dark text-light min-h-screen flex">
+    <!-- Sidebar -->
+    <aside
+      class="w-64 bg-dark2 text-light flex flex-col border-r border-gray-700 shadow-lg"
+    >
+      <div class="p-6 text-center border-b border-gray-700">
+        <h1 class="text-2xl font-bold text-mingcho tracking-wide">
+          Admin Mingcho 🍜
+        </h1>
+      </div>
+
+      <nav class="flex-1 mt-6">
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/admin/main.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🏠 Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/master-menu.html"
+              class="block px-6 py-3 bg-mingcho text-dark font-semibold rounded-r-full"
+              >🍽️ Kelola Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/orders-admin.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >🧾 Pesanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="/admin/report.html"
+              class="block px-6 py-3 hover:bg-gray-700 rounded-r-full transition"
+              >📊 Laporan</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t border-gray-700">
+        <a
+          href="/admin/login.html"
+          class="block text-center bg-gray-700 text-white font-semibold rounded-lg py-2 hover:bg-mingcho hover:text-dark transition"
+          >🚪 Logout</a
+        >
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+      <header class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-mingcho">🍽️ Kelola Menu</h2>
+        <button
+          class="bg-mingcho text-dark font-semibold px-5 py-2 rounded-lg hover:bg-orange-500 transition"
+          id="addMenuBtn"
+        >
+          + Tambah Menu
+        </button>
+      </header>
+
+      <!-- Form Tambah Menu (Hidden awalnya) -->
+      <section
+        id="menuFormSection"
+        class="hidden bg-dark2 p-6 rounded-xl shadow-md mb-10"
+      >
+        <h3 class="text-lg font-semibold mb-4">Tambah / Edit Menu</h3>
+        <form id="menuForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-gray-300 mb-2">Nama Menu</label>
+            <input
+              type="text"
+              id="menuName"
+              class="w-full p-3 rounded-lg bg-dark border border-gray-600 focus:ring-2 focus:ring-mingcho outline-none"
+              placeholder="Contoh: Kwetiaw Goreng Spesial"
+              required
+            />
+          </div>
+
+          <div>
+            <label class="block text-gray-300 mb-2">Harga (Rp)</label>
+            <input
+              type="number"
+              id="menuPrice"
+              class="w-full p-3 rounded-lg bg-dark border border-gray-600 focus:ring-2 focus:ring-mingcho outline-none"
+              placeholder="Contoh: 25000"
+              required
+            />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-gray-300 mb-2">Deskripsi</label>
+            <textarea
+              id="menuDesc"
+              class="w-full p-3 rounded-lg bg-dark border border-gray-600 focus:ring-2 focus:ring-mingcho outline-none"
+              rows="3"
+              placeholder="Tulis deskripsi singkat menu..."
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-gray-300 mb-2">Upload Gambar</label>
+            <input
+              type="file"
+              id="menuImage"
+              class="w-full p-3 rounded-lg bg-dark border border-gray-600 focus:ring-2 focus:ring-mingcho outline-none"
+              accept="image/*"
+            />
+          </div>
+
+          <div class="flex items-end justify-end md:col-span-2">
+            <button
+              type="submit"
+              class="bg-green-500 text-white px-5 py-2 rounded-lg hover:bg-green-600 transition"
+            >
+              Simpan Menu
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tabel Data Menu -->
+      <section class="bg-dark2 p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold mb-4">Daftar Menu</h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="text-gray-300 border-b border-gray-600">
+              <th class="py-3 px-4">#</th>
+              <th class="py-3 px-4">Nama Menu</th>
+              <th class="py-3 px-4">Harga</th>
+              <th class="py-3 px-4">Deskripsi</th>
+              <th class="py-3 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="menuTable" class="text-gray-200">
+            <tr class="border-b border-gray-700 hover:bg-gray-800">
+              <td class="py-3 px-4">1</td>
+              <td class="py-3 px-4">Kwetiaw Goreng Spesial</td>
+              <td class="py-3 px-4">Rp 25.000</td>
+              <td class="py-3 px-4">Kwetiaw goreng dengan topping seafood.</td>
+              <td class="py-3 px-4 text-center space-x-2">
+                <button
+                  class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded"
+                >
+                  Edit
+                </button>
+                <button
+                  class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+                >
+                  Hapus
+                </button>
+              </td>
+            </tr>
+
+            <tr class="border-b border-gray-700 hover:bg-gray-800">
+              <td class="py-3 px-4">2</td>
+              <td class="py-3 px-4">Kwetiaw Siram Ayam</td>
+              <td class="py-3 px-4">Rp 23.000</td>
+              <td class="py-3 px-4">Kwetiaw siram dengan kuah ayam gurih.</td>
+              <td class="py-3 px-4 text-center space-x-2">
+                <button
+                  class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded"
+                >
+                  Edit
+                </button>
+                <button
+                  class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+                >
+                  Hapus
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const addMenuBtn = document.getElementById("addMenuBtn");
+      const menuFormSection = document.getElementById("menuFormSection");
+
+      // Toggle form tampil/sembunyi
+      addMenuBtn.addEventListener("click", () => {
+        menuFormSection.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>
